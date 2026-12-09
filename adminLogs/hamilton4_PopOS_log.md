@@ -750,3 +750,9 @@ Then I finished with the upgrade,
     Filesystem      Size  Used Avail Use% Mounted on
     /dev/nvme1n1p1   27G  2.9G   23G  12% /var
 ```
+
+### 2026-11-14:
+
+Installed Neovim 0.12.6 release. Had to use the AppImage method.
+
+https://github.com/neovim/neovim/releases/tag/v0.12.6/download

@@ -1607,9 +1607,15 @@ Here is a better way to install a pre-built Neovim.
 
 Brought COSMIC up to 1.10.0 release.
 
-NVidia Drives: driver 595.84 → 595.104.02
+Nvidia Drives: driver 595.84 → 595.104.02
 Container toolkit 1.20.0 → 1.20.1
 
 Rollback packages generated and kept in /home/grs/nvidia-595.84-debs.
 
 See Claude chat: NVIDIA driver update on Pop!OS
+
+### 2026-11-14:
+
+Installed Neovim 0.12.6 release. Had to use the AppImage method.
+
+https://github.com/neovim/neovim/releases/tag/v0.12.6/download

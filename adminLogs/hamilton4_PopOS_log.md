@@ -756,3 +756,26 @@ Then I finished with the upgrade,
 Installed Neovim 0.12.6 release. Had to use the AppImage method.
 
 https://github.com/neovim/neovim/releases/tag/v0.12.6/download
+
+### 2026-12-24:
+
+I had a Neovim problem after updating my plugins with lazy.nvim.
+I saw some sort of Treesitter error during the update, I was using
+Neovim 0.12.6 but after upgrading to Neovim 0.13.0 the problem was
+still there. When I press `:` Noice launches and I immediately get
+this error message:
+
+```
+    ...nvim//share/nvim/runtime/lua/vim/treesitter/quary.lua: 396 Query
+    error at 4:3, Impossible pattern! name: (command_name) @_name
+```
+
+Claude Opus 5.6 identified the fix.
+
+```console
+    $ tree-sitter --version
+    tree-sitter 0.26.11
+    $ nvim --headless "+lua require('nvim-treesitter').update():wait(300000)" +qa
+```
+
+Future fix was updating the lazy.nvim treesitter spec done on 2026-12-26.

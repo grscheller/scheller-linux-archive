@@ -607,20 +607,21 @@ version v0.12.3 release.
 
 ```fish
     # Download the AppImage
-    $  curl -LO https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.appimage
-    $  chmod u+x nvim-linux-x86_64.appimage
+    $ curl -LO https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.appimage
+    $ chmod u+x nvim-linux-x86_64.appimage
 
     # Extract in place - produces squashfs-root/
-    $  ./nvim-linux-x86_64.appimage --appimage-extract
+    $ ./nvim-linux-x86_64.appimage --appimage-extract
 
     # Move to a permanent location
-    $  sudo mv squashfs-root /opt/nvim
+    $ sudo rm -rf /opt/nvim
+    $ sudo mv squashfs-root /opt/nvim
 
     # Symlink the entry point onto PATH
-    $  sudo ln -sf /opt/nvim/AppRun /usr/local/bin/nvim
+    $ sudo ln -sf /opt/nvim/AppRun /usr/local/bin/nvim
 
     # Clean up the downloaded file
-    $  rm nvim-linux-x86_64.appimage
+    $ rm nvim-linux-x86_64.appimage
 ```
 
 ## 2026-08-04:
@@ -779,3 +780,5 @@ Claude Opus 5.6 identified the fix.
 ```
 
 Future fix was updating the lazy.nvim treesitter spec done on 2026-12-26.
+
+Installed Neovim v0.13.0 from AppImage. See 2026-06-28.

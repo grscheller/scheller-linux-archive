@@ -86,7 +86,7 @@
         - where `a = a + 42`
           - does not change the value of an int
           - it reassigns the label a to a new int object
-          - but computer really do change the values stored in registers
+          - but the runtime really just changes the value of the builtin
       - like int a subtype of float which is a subtype of complex
         - a disease going all the way back to Fortran
           - `x: float = 1.0` NOT internally same as `i: int = 1`
@@ -123,9 +123,12 @@
 
 - if a formal type parameter defines a type for data that is
   - returned by a method, it can be covariant
-  - a parameter to a method, after its initial construction, it can be contravariant
+  - a parameter to a method, after its initial construction, is contravariant
   - both a method parameter & method return type, it must be invariant
     - not necessarily the same method
+  - Python 3.12 eliminated the need to manually specify covariance
+    and contravariance by introducing automatic variance inference
+    in PEP 695.
 
 ##### TypeVars
 
@@ -358,7 +361,7 @@ BaseException
   - if directly or indirectly raised within generator (coroutine?)
     code, then converted to RuntimeError
 - **StopAsyncIteration**
-  - raised by the /_/_anext/_/_() method of an asynchronous iteator
+  - raised by the /_/_anext/_/_() method of an asynchronous iterator
 - **SyntaxError**
   - raised by parser
     - can occur in

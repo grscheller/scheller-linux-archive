@@ -1619,3 +1619,59 @@ See Claude chat: NVIDIA driver update on Pop!OS
 Installed Neovim 0.12.6 release. Had to use the AppImage method.
 
 https://github.com/neovim/neovim/releases/tag/v0.12.6/download
+
+### 2026-12-28:
+
+How to deactivate an account in Pop~OS.
+
+#### Record the current state
+
+```bash
+    sudo chage -l coworker
+    id coworker
+    loginctl user-status coworker
+    ps -u coworker -f
+
+````
+
+Note any existing expiry date and any running jobs, since step 3 kills them. Also confirm that your own sudo access works independently of this account.
+
+#### Disable the account
+
+```bash
+sudo usermod --lock --expiredate 1 coworker
+
+```
+
+#### End existing access
+
+Expiring the account doesn't affect sessions that are already open, including any root shell.
+
+```bash
+    sudo loginctl disable-linger coworker
+    sudo loginctl terminate-user coworker
+
+```
+
+#### Verify
+
+```bash
+    sudo chage -l coworker
+    sudo passwd -S coworker
+    ps -u coworker
+
+```
+
+You should see an expiry date of Jan 02, 1970, a status of L,
+and no processes.
+
+#### To restore the account later
+
+```bash
+    sudo usermod --unlock --expiredate "" coworker
+
+```
+
+If step 1 showed an expiry date, use that instead of "".
+If you disabled lingering and it was on before,
+run `sudo loginctl` enable-linger coworker.

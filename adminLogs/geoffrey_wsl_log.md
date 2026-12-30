@@ -28,7 +28,7 @@ During the setup procedure, I created a user grs for geoffrey-wsl.
 
 WSL can be accessed from the start menu under "WSL System"
 icon. It launches in a Windows Terminal. From PS running in
-a Windows Terminal, `wsl --cmd '~'` seems to do the same thing.
+a Windows Terminal, `wsl --cd '~'` seems to do the same thing.
 Just using `wsl` leaves you in the "same" Windows directory
 which WSL was launched from. Actually you are in the Plan 9
 network directory corresponding to the Windows directory wsl
@@ -39,7 +39,12 @@ exchange files with the host OS geoffrey. At this point I am not
 sure if any sort of file type conversions is going on.
 
 Windows has no way of interpreting the containerized ext4 based
-filesystems exposed as files on geoffrey.
+filesystems exposed as files on geoffrey, but while WSL is running
+the Plan 9 file sharing goes both ways.
+
+From Windows:
+
+From WSL:
 
 ### 2026-12-30:
 

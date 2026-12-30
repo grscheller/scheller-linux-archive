@@ -249,4 +249,4 @@ Still to check:
 * whether C: is still unencrypted
 * whether OneDrive still holds Desktop, Documents and Pictures
 * which Neovim version is installed, and what Windows has registered
-* details of the scheduled task that switches between Ethernet and Wi-Fi
+* details of the scheduled task that switches between Ethernet and WiFi

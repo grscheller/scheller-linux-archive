@@ -44,7 +44,24 @@ the Plan 9 file sharing goes both ways.
 
 From Windows:
 
+```console
+    PS7 C:\Users\grsch\devel\scheller-linux-archive> ls \\wsl.localhost\Ubuntu-24.04\home\grs\bin
+
+        Directory: \\wsl.localhost\Ubuntu-24.04\home\grs\bin
+
+    Mode                 LastWriteTime         Length Name
+    ----                 -------------         ------ ----
+    -----          12/28/2026 10:11 PM            458 chkcolor
+    -----          12/28/2026 10:11 PM            791 monitor
+    -----          12/28/2026 11:05 PM           3720 myCalc
+    -----          12/28/2026 10:11 PM            442 spin
+```
+
 From WSL:
+
+```console
+
+```
 
 ### 2026-12-30:
 

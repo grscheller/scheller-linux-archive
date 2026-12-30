@@ -60,7 +60,9 @@ From Windows:
 From WSL:
 
 ```console
-
+    [grs@geoffrey: ~/devel/scheller-linux-archive/adminLogs] (master  =)
+    $ ls /mnt/c/Users/grsch/bin/
+    chkcolor  monitor  myCalc  spin
 ```
 
 ### 2026-12-30:

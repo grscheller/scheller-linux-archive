@@ -3,9 +3,8 @@
 ## Purpose
 
 To rebuild my euler7 Arch Linux laptop using Pop!OS. Arch Linux has
-served me well and I have learned much, but right now Pop!OS serves
-better serving my needs on the hardware I have access to and my time
-restraints.
+served me well and I have learned much, but right now Pop!OS better
+serves my needs on the hardware I have access to and my time restraints.
 
 Named after mathematician William Rowan Hamilton's discovery of the
 Quaternions. The Quaternion number system form a four-dimensional
@@ -43,14 +42,13 @@ drive. Rough estimate:
 
 
 I'll put /var on the smaller drive. On the big drive I'll put `swap`,
-`/`, `/home`, and `/boot/efi` on it. I'll put `/root` and `/home` on
-the larger drive.
+`/`, `/home`, `/root`, and `/boot/efi` on it.
 
 F12 puts you into the UEFI. When the system was Maxwell4 I set up the
 boot order so that I could boot off the USB stick without going into
 UEFI firmware. Had to fix boot order.
 
-Went through thru install but it never asked me to set up wifi. Sat at
+Went through install but it never asked me to set up wifi. Sat at
 a screen forever with a reboot choice and a grayed out shutdown choice.
 What to do? After waiting about 10 minutes I pulled the USB and pressed
 reboot. System boot failed. I rebooted with thumb drive in but system

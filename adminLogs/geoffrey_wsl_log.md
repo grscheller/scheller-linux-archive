@@ -34,15 +34,9 @@ which WSL was launched from. Actually you are in the Plan 9
 network directory corresponding to the Windows directory wsl
 launched from.
 
-This Plan 9 "network" file system is one way for geoffrey-wsl to
-exchange files with the host OS geoffrey. At this point I am not
-sure if any sort of file type conversions is going on.
-
-Windows has no way of interpreting the containerized ext4 based
-filesystems exposed as files on geoffrey, but while WSL is running
-the Plan 9 file sharing goes both ways.
-
-From Windows:
+This Plan 9 "network" shares content raw, byte-for-byte. Only
+permissions, ownership and file names are translated. While WSL is
+running, the Plan 9 file sharing goes both ways. From Windows:
 
 ```console
     PS7 C:\Users\grsch\devel\scheller-linux-archive> ls \\wsl.localhost\Ubuntu-24.04\home\grs\bin
@@ -65,10 +59,16 @@ From WSL:
     chkcolor  monitor  myCalc  spin
 ```
 
-### 2026-12-30:
+Two separate filesystems are in play:
+
+- `/home/grs` is the Linux home directory, on WSL's own disk
+- `/mnt/c/Users/grsch` is the Windows home directory
+
+### 2026-12-28:
 
 From now on I will write from the point-of-view of the containerized OS
-geoffrey-wsl.
+geoffrey-wsl. This log was actually created on 2016-12-30. Everything
+dated before that is a reconstruction.
 
 WSL, at least under Ubuntu, uses ext4 file systems and mounts
 the host NTFS file systems as Plan 9 network file systems. This
@@ -78,3 +78,54 @@ Thank God it does not.
 
 The `$HOME` directory on geoffrey-wsl is `/home/grs` where any
 good POSIX system should put it.
+
+### 2026-12-28:
+
+Installed Fish `4.10.0`. Ubuntu 24.04 only has fish 3.7.0, so I used
+the fish project's PPA.
+
+```bash
+    sudo apt update
+    sudo apt install software-properties-common
+    sudo add-apt-repository ppa:fish-shell/release-4
+    sudo apt update
+    apt-cache policy fish
+    sudo apt install fish
+```
+
+### 2026-12-28: SSH key and Git
+
+Made a new key for this system, used for both GitHub login and commit
+signing. Each of my systems now has its own.
+
+```bash
+    ssh-keygen -t ed25519 -C "grs@geoffrey-wsl"
+```
+
+    SHA256:8bSf3w/Zz3rGm6MyRgR1PrhuV4sKg0PMEUwsUY1AVYk
+
+* Added it to GitHub as both an authentication and a signing key
+* Added it to `allowed_signers` in `misc-dotfiles`
+* Cloned `misc-dotfiles` and `fish-dotfiles` into `~/devel/dotfiles`
+  and installed both
+* Pushed a test commit, `8efdf20`, which GitHub shows as Verified
+
+No ssh-agent runs by default. To type the passphrase only once in a
+session, from fish:
+
+```fish
+    eval (ssh-agent -c)
+    ssh-add
+```
+
+## 2026-12-30:
+
+Started this log.
+
+Still to do, as of the last record of each:
+
+* install Neovim from the extracted AppImage, as on hamilton4, then
+  `nvim-dotfiles`
+* make fish the login shell: `chsh -s /usr/bin/fish`
+* install `build-essential` and Rust, needed to build the blink.pairs
+  plugin and the treesitter parsers

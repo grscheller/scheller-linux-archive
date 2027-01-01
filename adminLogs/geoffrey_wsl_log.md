@@ -230,5 +230,5 @@ Windows, that wl-clipboard seems to integrate well with Neovim
 
 My `<c-v>` visual mode mapping in Neovim does not work because
 Windows Terminal, a Windows GUI program, hijacks it for paste. The
-keymap does work under MSYS2 which runs `cmd.exe`. The standard
+keymap does work under MSYS2 which runs `mintty`. The standard
 workaround for this is `<c-q>` which does the same thing.

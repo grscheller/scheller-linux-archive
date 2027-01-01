@@ -78,3 +78,66 @@ Thank God it does not.
 
 The `$HOME` directory on geoffrey-wsl is `/home/grs` where any
 good POSIX system should put it.
+
+## 2026-12-31:
+
+TODO: Sort out
+
+```fish
+sudo apt full-upgrade
+chsh -s /usr/bin/fish
+getent passwd grs
+status is-login; and echo "login shell"
+sudo apt update
+sudo apt upgrade
+sudo apt install build-essential curl
+sudo locale-gen en_US.UTF-8
+locale -a
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- --no-modify-path
+printf '\n[interop]\nappendWindowsPath=false\n' | sudo tee -a /etc/wsl.conf
+cargo install cargo-binstall
+cargo binstall tree-sitter-cli
+tree-sitter --version
+cargo binstall cargo-update
+```
+
+## 2026-12-31:
+
+### Neovim 0.13.0
+
+Installed what my Neovim config needs, then Neovim 0.13.0 from its
+extracted AppImage, the same way as on hamilton4.
+
+```fish
+    sudo apt install nodejs npm python3-venv unzip cmake ripgrep
+    sudo apt install wl-clipboard libreadline-dev
+    cd /tmp
+    curl -LO https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.appimage
+    chmod u+x nvim-linux-x86_64.appimage
+    ./nvim-linux-x86_64.appimage --appimage-extract
+    sudo mv squashfs-root /opt/nvim
+    sudo ln -sf /opt/nvim/AppRun /usr/local/bin/nvim
+    rm nvim-linux-x86_64.appimage
+    nvim --version
+```
+
+Neorg failed with "module 'lua-utils' not found". lazy.nvim 11.17.6
+crashes reading the `pkg.json` file in nvim-dap-view, and then does not
+install what Neorg needs. Fixed in `nvim-dotfiles` by having lazy.nvim
+ignore those files. It had also saved an empty list, which had to be
+deleted with Neovim closed:
+
+```fish
+    rm ~/.local/state/nvim/lazy/pkg-cache.lua
+```
+
+`libreadline-dev` is needed for lazy.nvim to build its own Lua and
+LuaRocks.
+
+Noted that when Neovim is running in a Windows terminal, in both WSL and
+Windows, that wl-clipboard seems to integrate well with Neovim
+`<Space>y` and `<space>p` keymappings and Windows `<c-c>` and `<c-v>`.
+
+I will need to change my `<c-v>` visual mode mapping in Neovim because
+Windows highjacks it when running in windows terminal, a Windows GUI
+program.

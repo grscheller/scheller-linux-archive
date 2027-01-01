@@ -67,7 +67,7 @@ Two separate filesystems are in play:
 ### 2026-12-28:
 
 From now on I will write from the point-of-view of the containerized OS
-geoffrey-wsl. This log was actually created on 2016-12-30. Everything
+geoffrey-wsl. This log was actually created on 2026-12-30. Everything
 dated before that is a reconstruction.
 
 WSL, at least under Ubuntu, uses ext4 file systems and mounts
@@ -118,43 +118,78 @@ session, from fish:
     ssh-add
 ```
 
-## 2026-12-30:
+### 2026-12-30:
 
 Started this log. Above entries reconstructed.
 
-Still to do, as of the last record of each:
-
-* install Neovim from the extracted AppImage, as on hamilton4, then
-  `nvim-dotfiles`
-* make fish the login shell: `chsh -s /usr/bin/fish`
-* install `build-essential` and Rust, needed to build the blink.pairs
-  plugin and the treesitter parsers
-
-## 2026-12-31:
-
-TODO: Sort out
+#### Fish as login shell
 
 ```fish
-sudo apt full-upgrade
-chsh -s /usr/bin/fish
-getent passwd grs
-status is-login; and echo "login shell"
-sudo apt update
-sudo apt upgrade
-sudo apt install build-essential curl
-sudo locale-gen en_US.UTF-8
-locale -a
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- --no-modify-path
-printf '\n[interop]\nappendWindowsPath=false\n' | sudo tee -a /etc/wsl.conf
-cargo install cargo-binstall
-cargo binstall tree-sitter-cli
-tree-sitter --version
-cargo binstall cargo-update
+    chsh -s /usr/bin/fish
 ```
 
-## 2026-12-31:
+#### C toolchain and locale
 
-### Neovim 0.13.0
+Brought Ubuntu up to date first. The locale is the one my Fish
+configuration sets, which Ubuntu's WSL image does not include.
+
+```fish
+    sudo apt update
+    sudo apt full-upgrade
+    sudo apt install build-essential curl
+    sudo locale-gen en_US.UTF-8
+```
+
+#### Rust
+
+Installed Rust 1.101.0. My Fish configuration already adds
+`~/.cargo/bin` to `$PATH`, so rustup was told not to.
+
+```fish
+    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- --no-modify-path
+```
+
+#### Kept the Windows PATH out of WSL
+
+WSL adds the Windows `PATH` to its own. Typing `npm` would have run the
+Windows version.
+
+```fish
+    printf '\n[interop]\nappendWindowsPath=false\n' | sudo tee -a /etc/wsl.conf
+```
+
+Takes effect after running `wsl --shutdown` from PowerShell. Just
+exiting WSL is not enough.
+
+#### Tools from Cargo
+
+`cargo binstall` downloads prebuilt programs instead of compiling them.
+
+```fish
+    cargo install cargo-binstall
+    cargo binstall tree-sitter-cli
+    cargo binstall fd-find
+    cargo binstall cargo-update
+```
+
+* tree-sitter 0.27.3, needed to build the treesitter parsers
+* fd 10.5.2, since Ubuntu's own package names the command `fdfind`
+* cargo-update, which keeps all of these up to date:
+
+```fish
+    cargo install-update -a
+```
+
+### 2026-12-31:
+
+#### SSH agent
+
+My Fish configuration now starts one ssh-agent and shares it between all
+WSL sessions, see `conf.d/60-ssh-agent.fish` in `fish-dotfiles`. With
+`AddKeysToAgent yes` in `~/.ssh/config`, now in `misc-dotfiles`, the
+passphrase is typed once and remembered until WSL shuts down.
+
+#### Neovim 0.13.0
 
 Installed what my Neovim config needs, then Neovim 0.13.0 from its
 extracted AppImage, the same way as on hamilton4.
@@ -185,10 +220,15 @@ deleted with Neovim closed:
 `libreadline-dev` is needed for lazy.nvim to build its own Lua and
 LuaRocks.
 
+```fish
+    sudo apt install libreadline-dev
+```
+
 Noted that when Neovim is running in a Windows terminal, in both WSL and
 Windows, that wl-clipboard seems to integrate well with Neovim
 `<Space>y` and `<space>p` keymappings and Windows `<c-c>` and `<c-v>`.
 
-I will need to change my `<c-v>` visual mode mapping in Neovim because
-Windows highjacks it when running in windows terminal, a Windows GUI
-program.
+My `<c-v>` visual mode mapping in Neovim does not work because
+Windows Terminal, a Windows GUI program, hijacks it for paste. The
+keymap does work under MSYS2 which runs `cmd.exe`. The standard
+workaround for this is `<c-q>` which does the same thing.
